@@ -1,4 +1,4 @@
-"""Basic book catalog module (base main branch)."""
+"""Book catalog module with search and year filtering (feature branch)."""
 
 from typing import Dict, List
 
@@ -25,3 +25,12 @@ class BookCatalog:
 
     def list_books(self) -> List[Dict[str, object]]:
         return list(self._books)
+
+    def search_by_title(self, keyword: str) -> List[Dict[str, object]]:
+        query = keyword.strip().lower()
+        if not query:
+            return []
+        return [book for book in self._books if query in str(book["title"]).lower()]
+
+    def filter_by_year(self, min_year: int) -> List[Dict[str, object]]:
+        return [book for book in self._books if int(book["year"]) >= min_year]
