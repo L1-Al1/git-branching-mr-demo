@@ -1,0 +1,14 @@
+# Git Branching & Merge Request Demo — Book Catalog
+
+A minimal Python project created to practice isolated feature branches, commits, Pull/Merge Requests (PR/MR), code review diffs, and merging changes back into `main`.
+
+## Features (Base `main`)
+
+- Add books with title, author, and publication year.
+- List all books in the catalog.
+
+## Running Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
