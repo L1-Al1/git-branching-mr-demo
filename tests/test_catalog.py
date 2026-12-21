@@ -18,6 +18,18 @@ class TestBookCatalog(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.catalog.add_book("", "Author", 2024)
 
+    def test_search_by_title_case_insensitive(self) -> None:
+        matches = self.catalog.search_by_title("python")
+        self.assertEqual(len(matches), 2)
+
+    def test_search_by_title_empty_query(self) -> None:
+        self.assertEqual(self.catalog.search_by_title("   "), [])
+
+    def test_filter_by_year(self) -> None:
+        recent = self.catalog.filter_by_year(2019)
+        self.assertEqual(len(recent), 2)
+        self.assertTrue(all(int(book["year"]) >= 2019 for book in recent))
+
 
 if __name__ == "__main__":
     unittest.main()
